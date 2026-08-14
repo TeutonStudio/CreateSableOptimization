@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Correct client-side Create cogwheel tooth phase for active cross-sublevel CSO bridges.
+
 ## 0.1.0
 
 - Initial TerrArchitecture-targeted implementation.

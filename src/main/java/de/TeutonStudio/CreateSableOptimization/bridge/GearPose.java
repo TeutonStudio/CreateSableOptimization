@@ -62,6 +62,50 @@ public record GearPose(
         );
     }
 
+    /**
+     * Client equivalent of {@link #of(KineticBlockEntity)}. The render pose is used because a
+     * Sable sublevel can be interpolated between server updates while Create renders its teeth.
+     */
+    public static GearPose ofClient(KineticBlockEntity gear) {
+        var state = gear.getBlockState();
+        if (!(state.getBlock() instanceof IRotate rotate)) {
+            return null;
+        }
+
+        Vec3 localCenter = gear.getBlockPos().getCenter();
+        Object containing = Sable.HELPER.getContainingClient(gear);
+        Vec3 globalCenter = localCenter;
+        Quaterniond orientation = new Quaterniond();
+
+        if (containing != null) {
+            var renderPose = Sable.HELPER.getContainingClient(gear).renderPose(1.0f);
+            globalCenter = renderPose.transformPosition(localCenter);
+            orientation = new Quaterniond(renderPose.orientation());
+        }
+
+        Direction.Axis rotationAxis = rotate.getRotationAxis(state);
+        Vector3d x = orientation.transform(new Vector3d(1, 0, 0)).normalize();
+        Vector3d y = orientation.transform(new Vector3d(0, 1, 0)).normalize();
+        Vector3d z = orientation.transform(new Vector3d(0, 0, 1)).normalize();
+        Vector3d axis = switch (rotationAxis) {
+            case X -> new Vector3d(x);
+            case Y -> new Vector3d(y);
+            case Z -> new Vector3d(z);
+        };
+
+        return new GearPose(
+                gear,
+                globalCenter,
+                axis,
+                x,
+                y,
+                z,
+                ICogWheel.isSmallCog(state),
+                ICogWheel.isLargeCog(state),
+                containing
+        );
+    }
+
     public Vector3d basis(Direction.Axis axis) {
         return switch (axis) {
             case X -> localX;

@@ -58,7 +58,7 @@ The Aeronautics bundle contains Simulated as a JarJar dependency. The synchronis
 
 ## Technical notes
 
-CSO uses additive mixins and no `@Overwrite`s. In particular, it appends only its explicitly registered cross-sublevel edges to `RotationPropagator`; normal Create and Simulated connections are left intact.
+CSO uses additive mixins and no `@Overwrite`s. In particular, it appends only its explicitly registered cross-sublevel edges to `RotationPropagator`; normal Create and Simulated connections are left intact. The client reconstructs active docking edges from Simulated's synchronised state and corrects Create's local tooth-phase offset in Sable global space only for those cogwheels.
 
 ## License
 

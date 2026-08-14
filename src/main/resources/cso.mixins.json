@@ -8,6 +8,9 @@
     "KineticBlockEntityMixin",
     "RotationPropagatorMixin"
   ],
+  "client": [
+    "client.KineticBlockEntityVisualMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

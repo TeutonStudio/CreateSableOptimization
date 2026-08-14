@@ -58,7 +58,7 @@ Das Aeronautics-Bundle enthält Simulated als JarJar-Abhängigkeit. Das Skript s
 
 ## Technische Hinweise
 
-CSO verwendet additive Mixins und keine `@Overwrite`s. Besonders bei `RotationPropagator` ergänzt CSO nur seine explizit registrierten Quer-Sublevel-Kanten; reguläre Create- und Simulated-Verbindungen bleiben unverändert.
+CSO verwendet additive Mixins und keine `@Overwrite`s. Besonders bei `RotationPropagator` ergänzt CSO nur seine explizit registrierten Quer-Sublevel-Kanten; reguläre Create- und Simulated-Verbindungen bleiben unverändert. Der Client rekonstruiert aktive Docking-Kanten aus dem synchronisierten Simulated-Zustand und korrigiert ausschließlich für diese Räder Creates lokalen Zahnphasenversatz in den globalen Sable-Raum.
 
 ## Lizenz
 

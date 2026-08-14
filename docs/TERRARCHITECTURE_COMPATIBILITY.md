@@ -72,6 +72,9 @@ then the full `runModpackClient` integration profile.
 8. Multiple docking connectors between the same structures are reference-safe: active virtual
    edges are rebuilt from the union of all locked dock pairs, so undocking one connector does not
    drop a gear edge still justified by another lock.
+9. Client rendering reconstructs the same locked dock pairs from synced Simulated state. For an
+   active CSO cog edge only, Create's local-coordinate tooth phase is adjusted to the equivalent
+   Sable global-coordinate phase; normal cogwheels retain Create's renderer unchanged.
 
 ## Known limitations of v0.1.0
 
