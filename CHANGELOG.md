@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Rewritten the complete implementation in Kotlin.
+- Require KotlinForForge 5.11.0 from TerrArchitecture.
+
 ## 0.1.1
 
 - Correct client-side Create cogwheel tooth phase for active cross-sublevel CSO bridges.

@@ -16,15 +16,19 @@
 | Create | 6.0.10 |
 | Sable | 2.0.1 |
 | Create Simulated / Aeronautics | 1.3.0 |
+| KotlinForForge | 5.11.0 |
 
 CSO lässt Create weiterhin Geschwindigkeit, Übersetzung, Stress und Überlastung berechnen. Es kopiert keine Drehzahl und ersetzt keine Create- oder Simulated-Logik.
 
 ## Schnellstart für Entwickler
 
 ```bash
-python3 scripts/sync_terrarchitecture_mods.py /pfad/zu/TerrArchitecture/mods
 ./gradlew runClient
 ./gradlew build
 ```
 
-Der Synchronisationsschritt verwendet die Original-JARs der installierten TerrArchitecture-Instanz. Sie sind absichtlich nicht im Repository enthalten.
+Vor dem Start müssen die Original-JARs der installierten TerrArchitecture-Instanz lokal in
+`dependencies/compile/` und `dependencies/runtime/` bereitliegen. Dazu gehören Create 6.0.10,
+Sable 2.0.1, das Aeronautics-Bundle mit Simulated 1.3.0, KotlinForForge 5.11.0 sowie die
+benötigten eingebetteten Compile-APIs. Diese Pack-Abhängigkeiten und lokale Hilfsskripte sind
+absichtlich nicht versioniert.

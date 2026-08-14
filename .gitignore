@@ -21,3 +21,6 @@ dependencies/runtime/*.jar
 # Operating-system clutter
 .DS_Store
 Thumbs.db
+
+# Local helper scripts are intentionally kept outside version control.
+scripts/

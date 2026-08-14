@@ -2,6 +2,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.143'
+    id 'org.jetbrains.kotlin.jvm' version '2.2.20'
     id 'idea'
 }
 
@@ -13,6 +14,7 @@ base {
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+kotlin.jvmToolchain(21)
 
 repositories {
     mavenCentral()
@@ -58,8 +60,9 @@ dependencies {
     // NeoForge discovers Simulated exactly once.
     compileOnly localCompileJars
 
-    // Runtime JARs are intentionally not bundled. Use scripts/sync_terrarchitecture_mods.py
-    // before runClient/runServer, or test the built CSO JAR directly in TerrArchitecture.
+    // Runtime JARs are intentionally not bundled or versioned. Provide the original
+    // TerrArchitecture binaries locally before runClient/runServer, or test the built
+    // CSO JAR directly in TerrArchitecture.
     runtimeOnly localRuntimeJars
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
@@ -73,6 +76,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             minecraft_version              : minecraft_version,
             minecraft_version_range        : minecraft_version_range,
             neo_version                    : neo_version,
+            kotlin_for_forge_version       : kotlin_for_forge_version,
             loader_version_range           : loader_version_range,
             create_mod_version             : create_mod_version,
             sable_mod_version              : sable_mod_version,

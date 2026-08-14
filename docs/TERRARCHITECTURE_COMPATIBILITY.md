@@ -8,7 +8,8 @@ Target snapshot taken from `TeutonStudio/TerrArchitecture` master on 2026-08-14.
 - NeoForge 21.1.234
 - Create 6.0.10
 - Sable 2.0.1
-- Create Simulated / Aeronautics family: 1.3.x generation
+- Create Simulated / Aeronautics: 1.3.0
+- KotlinForForge 5.11.0
 
 ## Relevant installed integrations
 
@@ -16,6 +17,10 @@ TerrArchitecture contains a large Create/Sable surface including Create Aeronaut
 Create Propulsion: Simulated 1.1.4, Create: Simulated Additions 0.2.2, Simulated Addition 1.0.2,
 Simulated Extra 0.2.5-beta, Create: Connected 1.2.0, Create Big Cannons 5.11.3 and many Sable
 compatibility add-ons.
+
+CSO is implemented in Kotlin and declares KotlinForForge 5.11.0 as its required language
+provider. The actual pack JAR is used locally for development and remains outside version control,
+like the other proprietary/modpack-distributed dependency binaries.
 
 ## Conflict analysis
 

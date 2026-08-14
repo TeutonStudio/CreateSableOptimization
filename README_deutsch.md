@@ -25,6 +25,7 @@ Nicht überbrückt werden Wellen, Riemen, Kettenantriebe, Getriebe, Pumpen oder 
 | Create | 6.0.10 |
 | Sable | 2.0.1 |
 | Create Simulated / Aeronautics | 1.3.0 |
+| KotlinForForge | 5.11.0 |
 
 Die Kompatibilitätsanalyse für die vorhandenen TerrArchitecture-Erweiterungen steht in [docs/TERRARCHITECTURE_COMPATIBILITY.md](docs/TERRARCHITECTURE_COMPATIBILITY.md).
 
@@ -38,15 +39,19 @@ CSO bringt keine Kopien dieser Mods mit.
 
 ## Entwicklungsumgebung
 
-Sable, Create und Simulated werden nicht über angenommene Maven-Koordinaten bezogen. Stattdessen synchronisiert das Skript die tatsächlich installierten Pack-Binaries:
+Sable, Create und Simulated werden nicht über angenommene Maven-Koordinaten bezogen. Stelle
+stattdessen die tatsächlich installierten Pack-Binaries lokal in `dependencies/compile/` und
+`dependencies/runtime/` bereit:
 
 ```bash
-python3 scripts/sync_terrarchitecture_mods.py /pfad/zu/TerrArchitecture/mods
 ./gradlew runClient
 ./gradlew build
 ```
 
-Das Aeronautics-Bundle enthält Simulated als JarJar-Abhängigkeit. Das Skript stellt dessen Original-JAR sowie die für den Compiler benötigten eingebetteten APIs lokal bereit. Zur Laufzeit wird nur das Bundle geladen, wodurch keine doppelte Simulated-Mod-ID entsteht.
+Neben Create 6.0.10 und Sable 2.0.1 werden das Aeronautics-Bundle mit Simulated 1.3.0 und
+KotlinForForge 5.11.0 benötigt. Aeronautics enthält Simulated als JarJar-Abhängigkeit; zur
+Laufzeit wird nur das Bundle geladen, wodurch keine doppelte Simulated-Mod-ID entsteht.
+Diese Pack-Abhängigkeiten und lokale Hilfsskripte sind absichtlich nicht versioniert.
 
 ## In-World-Test
 
@@ -58,7 +63,12 @@ Das Aeronautics-Bundle enthält Simulated als JarJar-Abhängigkeit. Das Skript s
 
 ## Technische Hinweise
 
-CSO verwendet additive Mixins und keine `@Overwrite`s. Besonders bei `RotationPropagator` ergänzt CSO nur seine explizit registrierten Quer-Sublevel-Kanten; reguläre Create- und Simulated-Verbindungen bleiben unverändert. Der Client rekonstruiert aktive Docking-Kanten aus dem synchronisierten Simulated-Zustand und korrigiert ausschließlich für diese Räder Creates lokalen Zahnphasenversatz in den globalen Sable-Raum.
+Die vollständige Implementierung ist in Kotlin geschrieben und verwendet KotlinForForge als
+NeoForge-Sprachloader. CSO verwendet additive Mixins und keine `@Overwrite`s. Besonders bei
+`RotationPropagator` ergänzt CSO nur seine explizit registrierten Quer-Sublevel-Kanten;
+reguläre Create- und Simulated-Verbindungen bleiben unverändert. Der Client rekonstruiert aktive
+Docking-Kanten aus dem synchronisierten Simulated-Zustand und korrigiert ausschließlich für diese
+Räder Creates lokalen Zahnphasenversatz in den globalen Sable-Raum.
 
 ## Lizenz
 

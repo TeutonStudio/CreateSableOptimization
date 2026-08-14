@@ -25,6 +25,7 @@ Shafts, belts, chain drives, gearboxes, pumps, and arbitrary kinetic blocks are 
 | Create | 6.0.10 |
 | Sable | 2.0.1 |
 | Create Simulated / Aeronautics | 1.3.0 |
+| KotlinForForge | 5.11.0 |
 
 See [the TerrArchitecture compatibility audit](docs/TERRARCHITECTURE_COMPATIBILITY.md) for the reviewed integrations.
 
@@ -38,15 +39,19 @@ CSO does not bundle copies of those mods.
 
 ## Development setup
 
-Sable, Create, and Simulated are not fetched from guessed Maven coordinates. Instead, synchronise the real binaries installed by TerrArchitecture:
+Sable, Create, and Simulated are not fetched from guessed Maven coordinates. Instead, provide
+the real TerrArchitecture binaries locally in `dependencies/compile/` and
+`dependencies/runtime/`:
 
 ```bash
-python3 scripts/sync_terrarchitecture_mods.py /path/to/TerrArchitecture/mods
 ./gradlew runClient
 ./gradlew build
 ```
 
-The Aeronautics bundle contains Simulated as a JarJar dependency. The synchronisation script exposes that original JAR and the embedded compile APIs locally. At runtime it loads only the bundle, avoiding a duplicate Simulated mod ID.
+In addition to Create 6.0.10 and Sable 2.0.1, the setup needs the Aeronautics bundle containing
+Simulated 1.3.0 and KotlinForForge 5.11.0. The Aeronautics bundle contains Simulated as a JarJar
+dependency; only the bundle is loaded at runtime, avoiding a duplicate Simulated mod ID. These
+pack dependencies and local helper scripts are intentionally not versioned.
 
 ## In-world test
 
@@ -58,7 +63,12 @@ The Aeronautics bundle contains Simulated as a JarJar dependency. The synchronis
 
 ## Technical notes
 
-CSO uses additive mixins and no `@Overwrite`s. In particular, it appends only its explicitly registered cross-sublevel edges to `RotationPropagator`; normal Create and Simulated connections are left intact. The client reconstructs active docking edges from Simulated's synchronised state and corrects Create's local tooth-phase offset in Sable global space only for those cogwheels.
+The complete implementation is written in Kotlin and uses KotlinForForge as its NeoForge language
+loader. CSO uses additive mixins and no `@Overwrite`s. In particular, it appends only its
+explicitly registered cross-sublevel edges to `RotationPropagator`; normal Create and Simulated
+connections are left intact. The client reconstructs active docking edges from Simulated's
+synchronised state and corrects Create's local tooth-phase offset in Sable global space only for
+those cogwheels.
 
 ## License
 
