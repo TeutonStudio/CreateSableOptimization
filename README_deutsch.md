@@ -1,0 +1,65 @@
+# Create Sable Optimization
+
+Create Sable Optimization (CSO) ergänzt Create um kinetische Verbindungen zwischen Zahnrädern, die sich über zwei starr gekoppelte Sable-/Create-Simulated-Sublevel hinweg sichtbar berühren.
+
+[Zur Sprachübersicht](README.md) · [English documentation](README_anglisch.md)
+
+## Was CSO macht
+
+Ein stationärer Create-Antrieb und eine gedockte Konstruktion können über ein korrekt ausgerichtetes Zahnräderpaar verbunden werden. CSO fügt dafür ausschließlich virtuelle Nachbarn in Creates `RotationPropagator` ein. Create bleibt dadurch für Drehzahl, Übersetzungsverhältnis, Stresskapazität, Stressverbrauch, Kreiserkennung und Überlastung zuständig.
+
+Unterstützt werden die von Create erkannten Zahnräder:
+
+- kleines zu kleinem Zahnrad: 1:1, gegenläufig;
+- großes zu kleinem Zahnrad: 2:1 beziehungsweise 1:2, gegenläufig;
+- großes zu großem Zahnrad: Creates rechtwinklige Großzahnrad-Geometrie.
+
+Nicht überbrückt werden Wellen, Riemen, Kettenantriebe, Getriebe, Pumpen oder beliebige andere kinetische Blöcke. Eine Verbindung entsteht erst, wenn beide Docking Connectors verriegelt sind und die Räder innerhalb der zulässigen Positions- und Achsentoleranz tatsächlich ineinandergreifen.
+
+## Zielplattform
+
+| Komponente | Version |
+| --- | --- |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.234 |
+| Create | 6.0.10 |
+| Sable | 2.0.1 |
+| Create Simulated / Aeronautics | 1.3.0 |
+
+Die Kompatibilitätsanalyse für die vorhandenen TerrArchitecture-Erweiterungen steht in [docs/TERRARCHITECTURE_COMPATIBILITY.md](docs/TERRARCHITECTURE_COMPATIBILITY.md).
+
+## Installation im Modpack
+
+1. Baue CSO mit `./gradlew build`.
+2. Kopiere die erzeugte JAR aus `build/libs/` in den `mods`-Ordner derselben TerrArchitecture-Instanz.
+3. Lasse die bereits vorhandenen Create-, Sable- und Aeronautics-/Simulated-JARs unverändert im Pack.
+
+CSO bringt keine Kopien dieser Mods mit.
+
+## Entwicklungsumgebung
+
+Sable, Create und Simulated werden nicht über angenommene Maven-Koordinaten bezogen. Stattdessen synchronisiert das Skript die tatsächlich installierten Pack-Binaries:
+
+```bash
+python3 scripts/sync_terrarchitecture_mods.py /pfad/zu/TerrArchitecture/mods
+./gradlew runClient
+./gradlew build
+```
+
+Das Aeronautics-Bundle enthält Simulated als JarJar-Abhängigkeit. Das Skript stellt dessen Original-JAR sowie die für den Compiler benötigten eingebetteten APIs lokal bereit. Zur Laufzeit wird nur das Bundle geladen, wodurch keine doppelte Simulated-Mod-ID entsteht.
+
+## In-World-Test
+
+1. Baue einen stationären Create-Antrieb mit Zahnrad.
+2. Baue auf einer Sable-Konstruktion ein passendes Zahnrad mit einer Create-Maschine, etwa einer mechanischen Pumpe.
+3. Richte beide Räder aus und verriegele die Docking Connectors.
+4. Prüfe Drehrichtung, Übersetzung und Stressverhalten.
+5. Löse die Docking-Verbindung wieder: Das virtuelle Zahnradpaar muss verschwinden und beide Netze müssen neu berechnet werden.
+
+## Technische Hinweise
+
+CSO verwendet additive Mixins und keine `@Overwrite`s. Besonders bei `RotationPropagator` ergänzt CSO nur seine explizit registrierten Quer-Sublevel-Kanten; reguläre Create- und Simulated-Verbindungen bleiben unverändert.
+
+## Lizenz
+
+All Rights Reserved. Copyright (c) 2026 TeutonStudio.

@@ -1,0 +1,23 @@
+# Gradle, compiled artifacts and development runs
+.gradle/
+build/
+out/
+run/
+logs/
+crash-reports/
+*.log
+
+# IDE and editor state
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Local TerrArchitecture binaries created by the sync script
+dependencies/compile/*.jar
+dependencies/runtime/*.jar
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0
+
+- Initial TerrArchitecture-targeted implementation.
+- Cross-sublevel small/small, large/small and large/large cogwheel meshing.
+- Virtual Create kinetic edges with native stress/overstress propagation.
+- Locked Docking Connector lifecycle integration.
+- Static compatibility audit for Simulated extra kinetics, Create: Connected and Create Big Cannons.

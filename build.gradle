@@ -1,0 +1,105 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.143'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = rootProject.name
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { name = 'NeoForge'; url = 'https://maven.neoforged.net/releases' }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+            programArgument '--nogui'
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+def localCompileJars = fileTree(dir: 'dependencies/compile', include: ['*.jar'])
+def localRuntimeJars = fileTree(dir: 'dependencies/runtime', include: ['*.jar'])
+
+dependencies {
+    // These are the unmodified binaries from TerrArchitecture.  Sable and Simulated do not
+    // publish the required artifacts to a public Maven repository.  The latter is compiled
+    // from Aeronautics' embedded JarJar entry, while runtime uses the Aeronautics bundle so
+    // NeoForge discovers Simulated exactly once.
+    compileOnly localCompileJars
+
+    // Runtime JARs are intentionally not bundled. Use scripts/sync_terrarchitecture_mods.py
+    // before runClient/runServer, or test the built CSO JAR directly in TerrArchitecture.
+    runtimeOnly localRuntimeJars
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+tasks.test { useJUnitPlatform() }
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def props = [
+            minecraft_version              : minecraft_version,
+            minecraft_version_range        : minecraft_version_range,
+            neo_version                    : neo_version,
+            loader_version_range           : loader_version_range,
+            create_mod_version             : create_mod_version,
+            sable_mod_version              : sable_mod_version,
+            simulated_mod_version_range    : simulated_mod_version_range,
+            mod_id                         : mod_id,
+            mod_name                       : mod_name,
+            mod_version                    : mod_version,
+            mod_group_id                   : mod_group_id,
+            mod_authors                    : mod_authors,
+            mod_license                    : mod_license,
+            mod_description                : mod_description,
+    ]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes('MixinConfigs': 'cso.mixins.json')
+    }
+}
