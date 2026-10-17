@@ -14,8 +14,8 @@
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.234 |
 | Create | 6.0.10 |
-| Sable | 2.0.1 |
-| Create Simulated / Aeronautics | 1.3.0 |
+| Sable | 2.0.5 |
+| Create Simulated / Aeronautics | 1.3.2 |
 | KotlinForForge | 5.11.0 |
 
 CSO lässt Create weiterhin Geschwindigkeit, Übersetzung, Stress und Überlastung berechnen. Es kopiert keine Drehzahl und ersetzt keine Create- oder Simulated-Logik.
@@ -29,6 +29,6 @@ CSO lässt Create weiterhin Geschwindigkeit, Übersetzung, Stress und Überlastu
 
 Vor dem Start müssen die Original-JARs der installierten TerrArchitecture-Instanz lokal in
 `dependencies/compile/` und `dependencies/runtime/` bereitliegen. Dazu gehören Create 6.0.10,
-Sable 2.0.1, das Aeronautics-Bundle mit Simulated 1.3.0, KotlinForForge 5.11.0 sowie die
+Sable 2.0.5, das Aeronautics-Bundle mit Simulated 1.3.2, KotlinForForge 5.11.0 sowie die
 benötigten eingebetteten Compile-APIs. Diese Pack-Abhängigkeiten und lokale Hilfsskripte sind
 absichtlich nicht versioniert.

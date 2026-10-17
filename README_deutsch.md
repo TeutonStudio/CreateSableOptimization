@@ -23,8 +23,8 @@ Nicht überbrückt werden Wellen, Riemen, Kettenantriebe, Getriebe, Pumpen oder 
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.234 |
 | Create | 6.0.10 |
-| Sable | 2.0.1 |
-| Create Simulated / Aeronautics | 1.3.0 |
+| Sable | 2.0.5 |
+| Create Simulated / Aeronautics | 1.3.2 |
 | KotlinForForge | 5.11.0 |
 
 Die Kompatibilitätsanalyse für die vorhandenen TerrArchitecture-Erweiterungen steht in [docs/TERRARCHITECTURE_COMPATIBILITY.md](docs/TERRARCHITECTURE_COMPATIBILITY.md).
@@ -33,7 +33,7 @@ Die Kompatibilitätsanalyse für die vorhandenen TerrArchitecture-Erweiterungen 
 
 1. Baue CSO mit `./gradlew build`.
 2. Kopiere die erzeugte JAR aus `build/libs/` in den `mods`-Ordner derselben TerrArchitecture-Instanz.
-3. Lasse die bereits vorhandenen Create-, Sable- und Aeronautics-/Simulated-JARs unverändert im Pack.
+3. Verwende Create 6.0.10, Sable 2.0.5 und das Aeronautics-/Simulated-Bundle 1.3.2. Entferne beim Aktualisieren die jeweiligen alten JARs.
 
 CSO bringt keine Kopien dieser Mods mit.
 
@@ -48,7 +48,7 @@ stattdessen die tatsächlich installierten Pack-Binaries lokal in `dependencies/
 ./gradlew build
 ```
 
-Neben Create 6.0.10 und Sable 2.0.1 werden das Aeronautics-Bundle mit Simulated 1.3.0 und
+Neben Create 6.0.10 und Sable 2.0.5 werden das Aeronautics-Bundle mit Simulated 1.3.2 und
 KotlinForForge 5.11.0 benötigt. Aeronautics enthält Simulated als JarJar-Abhängigkeit; zur
 Laufzeit wird nur das Bundle geladen, wodurch keine doppelte Simulated-Mod-ID entsteht.
 Diese Pack-Abhängigkeiten und lokale Hilfsskripte sind absichtlich nicht versioniert.

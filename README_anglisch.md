@@ -23,8 +23,8 @@ Shafts, belts, chain drives, gearboxes, pumps, and arbitrary kinetic blocks are 
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.234 |
 | Create | 6.0.10 |
-| Sable | 2.0.1 |
-| Create Simulated / Aeronautics | 1.3.0 |
+| Sable | 2.0.5 |
+| Create Simulated / Aeronautics | 1.3.2 |
 | KotlinForForge | 5.11.0 |
 
 See [the TerrArchitecture compatibility audit](docs/TERRARCHITECTURE_COMPATIBILITY.md) for the reviewed integrations.
@@ -33,7 +33,7 @@ See [the TerrArchitecture compatibility audit](docs/TERRARCHITECTURE_COMPATIBILI
 
 1. Build CSO with `./gradlew build`.
 2. Copy the generated JAR from `build/libs/` into the `mods` directory of the same TerrArchitecture installation.
-3. Keep the pack's existing Create, Sable, and Aeronautics/Simulated JARs unchanged.
+3. Use Create 6.0.10, Sable 2.0.5, and the Aeronautics/Simulated bundle 1.3.2. Remove the respective old JARs when upgrading.
 
 CSO does not bundle copies of those mods.
 
@@ -48,8 +48,8 @@ the real TerrArchitecture binaries locally in `dependencies/compile/` and
 ./gradlew build
 ```
 
-In addition to Create 6.0.10 and Sable 2.0.1, the setup needs the Aeronautics bundle containing
-Simulated 1.3.0 and KotlinForForge 5.11.0. The Aeronautics bundle contains Simulated as a JarJar
+In addition to Create 6.0.10 and Sable 2.0.5, the setup needs the Aeronautics bundle containing
+Simulated 1.3.2 and KotlinForForge 5.11.0. The Aeronautics bundle contains Simulated as a JarJar
 dependency; only the bundle is loaded at runtime, avoiding a duplicate Simulated mod ID. These
 pack dependencies and local helper scripts are intentionally not versioned.
 

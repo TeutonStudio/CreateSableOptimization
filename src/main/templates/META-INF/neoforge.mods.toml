@@ -43,7 +43,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="sable"
 type="required"
-versionRange="[${sable_mod_version},2.0.2)"
+versionRange="[${sable_mod_version},2.0.6)"
 ordering="AFTER"
 side="BOTH"
 

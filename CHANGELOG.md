@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Target Create Simulated / Aeronautics 1.3.2 and Sable 2.0.5 with Create 6.0.10.
+- Update the supported dependency ranges and local development binaries.
+- Check reflective docking access and Create mixin targets against the actual dependency bytecode in three build tests.
+
 ## 0.1.2
 
 - Rewritten the complete implementation in Kotlin.
